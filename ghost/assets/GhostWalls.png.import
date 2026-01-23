@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://633rigxw6mmu"
-path="res://.godot/imported/AJFA.jpg-c70995c15b49a505e39b65565a1fd437.ctex"
+uid="uid://104cqvnaho4j"
+path="res://.godot/imported/GhostWalls.png-6fa63d7a9855c9ba89026ae2ff52969e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ghost/assets/AJFA.jpg"
-dest_files=["res://.godot/imported/AJFA.jpg-c70995c15b49a505e39b65565a1fd437.ctex"]
+source_file="res://ghost/assets/GhostWalls.png"
+dest_files=["res://.godot/imported/GhostWalls.png-6fa63d7a9855c9ba89026ae2ff52969e.ctex"]
 
 [params]
 
