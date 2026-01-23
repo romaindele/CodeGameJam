@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://c1k1ljiyhnvas"]
+
+[ext_resource type="Texture2D" uid="uid://b2i3dooygxjts" path="res://ghost/assets/lanterne_off.png" id="1_qwq5s"]
+[ext_resource type="Texture2D" uid="uid://ca77h83j51c3s" path="res://ghost/assets/lanterne_on.png" id="2_bxa0u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1pmvj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qwq5s")
+}],
+"loop": true,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bxa0u")
+}],
+"loop": true,
+"name": &"on",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_eapul"]
+offsets = PackedFloat32Array(0, 0.7202381)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qwq5s"]
+gradient = SubResource("Gradient_eapul")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bxa0u"]
+
+[node name="Lanterne" type="StaticBody2D"]
+
+[node name="LanterneSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1pmvj")
+animation = &"on"
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(550, 333)
+scale = Vector2(8, 8)
+texture = SubResource("GradientTexture2D_qwq5s")
+
+[node name="LanterneCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bxa0u")
+debug_color = Color(0.98821217, 0, 0.30966964, 0.41960785)
