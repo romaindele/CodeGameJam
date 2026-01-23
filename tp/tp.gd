@@ -21,3 +21,6 @@ func teleporter():
 		var player = get_tree().get_first_node_in_group("player")
 		if player:
 			player.global_position = cible_position
+			# Petit ajout de sécurité pour ton script de déplacement :
+			if "endroit_cible" in player:
+				player.endroit_cible = cible_position

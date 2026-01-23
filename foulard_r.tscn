@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlp68tmki04g2"]
+
+[ext_resource type="PackedScene" uid="uid://c40omw7m0sre7" path="res://chapiteau/foulard.tscn" id="1_k6ypn"]
+[ext_resource type="Texture2D" uid="uid://b0yhpbj6fioj5" path="res://chapiteau/img/foulards_r.png" id="2_be4lc"]
+
+[node name="Foulard_r" instance=ExtResource("1_k6ypn")]
+nombre_de_carres = 3
+
+[node name="Visuel" parent="." index="1"]
+texture = ExtResource("2_be4lc")

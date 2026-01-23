@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdms7yqy5eybn"]
+
+[ext_resource type="Texture2D" uid="uid://d14sixehirwxy" path="res://chapiteau/img/FondChapiteau.png" id="1_nv35k"]
+
+[node name="EnigmeValise" type="Node2D"]
+
+[node name="FondChapiteau" type="Sprite2D" parent="."]
+position = Vector2(617.00006, 296)
+scale = Vector2(1.0408573, 0.92939824)
+texture = ExtResource("1_nv35k")
