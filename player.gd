@@ -4,7 +4,10 @@ const SPEED = 300.0
 @onready var sprite = $Sprite2D
 
 # L'endroit où le perso doit aller
-var endroit_cible = global_position
+var endroit_cible:Vector2 # J'lui donne pas de valeur direct pour pas que le player se déplace sans qu'on lui ai dit
+
+func _ready():
+	endroit_cible = global_position
 
 func _physics_process(_delta):
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
