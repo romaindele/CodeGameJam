@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duyjvvwab2apx"
-path="res://.godot/imported/sol.png-05434e7829959893a51f8a28d5b58b1d.ctex"
+uid="uid://bkv0eouo8c6yh"
+path="res://.godot/imported/mur.png-a5b69e8564826ecd180b147cf66d78d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://map4/sol.png"
-dest_files=["res://.godot/imported/sol.png-05434e7829959893a51f8a28d5b58b1d.ctex"]
+source_file="res://map4/mur.png"
+dest_files=["res://.godot/imported/mur.png-a5b69e8564826ecd180b147cf66d78d4.ctex"]
 
 [params]
 
