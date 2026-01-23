@@ -89,8 +89,11 @@ func finir_jeu():
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	time_label.text = "TEMPS ÉCOULÉ !"
-
 	print("Score final : ", score)
+
+	await get_tree().create_timer(3.0).timeout 
+
+	get_tree().change_scene_to_file("res://adresse/Map_hub_adresse.tscn")
 
 func _on_spawn_timer_timeout():
 	if not jeu_en_cours:
