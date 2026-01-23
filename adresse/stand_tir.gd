@@ -26,7 +26,7 @@ func preparer_debut_jeu():
 	jeu_en_cours = true
 	actualiser_ui()
 	
-	game_timer.start(20)
+	game_timer.start(30)
 	spawn_timer.start()  
 
 func _process(_delta):

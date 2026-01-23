@@ -11,6 +11,11 @@ func _ready():
 	add_to_group("players")
 
 func _physics_process(_delta):
+	# stopper quand c un menu
+	if get_tree().current_scene.get_node("InterfaceDialogue").visible:
+		velocity = Vector2.ZERO 
+		return
+	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		endroit_cible = get_global_mouse_position()
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
@@ -30,16 +35,14 @@ func _physics_process(_delta):
 	var doit_etre_derriere = false
 
 	for obj in objets:
-		# On vérifie si on est "plus haut" que la base de l'objet
-		# On ajoute un petit décalage (ex: +20) pour que ce soit plus naturel
 		if global_position.y < obj.global_position.y + 20:
 			doit_etre_derriere = true
 			break 
 
 	if doit_etre_derriere:
-		z_index = -1  # Passe derrière
+		z_index = -1 
 	else:
-		z_index = 1   # Passe devant
+		z_index = 1
 
 # C'est juste la fonction pour change le sprite au déplacement, normalement j'aurai jamais besoin de revenir dessus sauf si je veux bouger les pieds etc
 func update_sprite_animation(vel):
