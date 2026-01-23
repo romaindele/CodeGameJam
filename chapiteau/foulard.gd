@@ -3,7 +3,7 @@ extends Node2D
 var dragging = false
 var offset = Vector2.ZERO
 @export var grid_size = 16 # La taille de tes cases
-
+@export var nombre_de_carres = 4
 func _process(_delta):
 	if dragging:
 		# Suit la souris

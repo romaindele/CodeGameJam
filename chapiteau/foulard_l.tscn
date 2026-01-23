@@ -1,11 +1,25 @@
-[gd_scene load_steps=3 format=3 uid="uid://cw762snilyksu"]
+[gd_scene load_steps=4 format=3 uid="uid://cw762snilyksu"]
 
 [ext_resource type="PackedScene" uid="uid://c40omw7m0sre7" path="res://chapiteau/foulard.tscn" id="1_yhdnj"]
 [ext_resource type="Texture2D" uid="uid://dgssiewqqvpnj" path="res://chapiteau/img/foulards_L.png" id="2_xrdan"]
 
-[node name="Foulard_L" instance=ExtResource("1_yhdnj")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrdan"]
+size = Vector2(0.9750004, 1.987999)
+
+[node name="Foulard_L" groups=["foulards"] instance=ExtResource("1_yhdnj")]
+grid_size = 16
+nombre_de_carres = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneInteraction" index="0"]
+position = Vector2(8.5125, 6.5)
+shape = SubResource("RectangleShape2D_xrdan")
+debug_color = Color(0.5150778, 0.5124185, 0.71088916, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ZoneInteraction" index="1"]
+position = Vector2(8.0060005, 5.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_xrdan")
+debug_color = Color(0.5150778, 0.5124185, 0.71088916, 0.41960785)
 
 [node name="Visuel" parent="." index="1"]
 texture = ExtResource("2_xrdan")
