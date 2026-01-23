@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://b55ooegqh5gtk"]
+
+[ext_resource type="Texture2D" uid="uid://bbt64xpnlx3ho" path="res://player/detective.png" id="1_4flbx"]
+
+[node name="player" type="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_4flbx")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
