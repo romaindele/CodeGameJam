@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
+const SPEED = 300.0
 @onready var sprite = $Sprite2D
 
 func _physics_process(_delta):
