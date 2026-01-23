@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c40omw7m0sre7"]
+
+[ext_resource type="Script" uid="uid://bokhxreij4ifv" path="res://chapiteau/foulard.gd" id="1_rdg2o"]
+
+[node name="Foulard" type="Node2D"]
+script = ExtResource("1_rdg2o")
+
+[node name="ZoneInteraction" type="Area2D" parent="."]
+
+[node name="Visuel" type="Sprite2D" parent="."]

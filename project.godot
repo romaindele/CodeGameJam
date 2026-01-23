@@ -11,7 +11,8 @@ config_version=5
 [application]
 
 config/name="CodeGameJam"
-run/main_scene="uid://b28x5mv2najo6"
+
+run/main_scene="uid://d123ixh32ep1c"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
