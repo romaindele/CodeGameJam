@@ -1,0 +1,113 @@
+[gd_scene load_steps=20 format=4 uid="uid://d123ixh32ep1c"]
+
+[ext_resource type="Texture2D" uid="uid://2n3n2utdqknt" path="res://chapiteau/img/sol.png" id="1_o6n3c"]
+[ext_resource type="Texture2D" uid="uid://bj2i4iju44cj2" path="res://chapiteau/img/valise.png" id="2_bbt4f"]
+[ext_resource type="Texture2D" uid="uid://ub3rjou5j24w" path="res://chapiteau/img/caisse.png" id="3_bbt4f"]
+[ext_resource type="Texture2D" uid="uid://bf1cdt1d133jk" path="res://chapiteau/img/caisse_bouge.png" id="3_ir4e1"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r4cra"]
+texture = ExtResource("1_o6n3c")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wjo5s"]
+texture = ExtResource("2_bbt4f")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_acf4r"]
+sources/0 = SubResource("TileSetAtlasSource_r4cra")
+sources/1 = SubResource("TileSetAtlasSource_wjo5s")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bl2x"]
+texture = ExtResource("2_bbt4f")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ir4e1"]
+texture = ExtResource("3_bbt4f")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_rsgux"]
+sources/0 = SubResource("TileSetAtlasSource_3bl2x")
+sources/1 = SubResource("TileSetAtlasSource_ir4e1")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yoem"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxoq3"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vb3tb"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amuc4"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfd0"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01la3"]
+atlas = ExtResource("3_ir4e1")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ubwx5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yoem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxoq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vb3tb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amuc4")
+}, {
+"duration": 20.0,
+"texture": SubResource("AtlasTexture_3cfd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01la3")
+}],
+"loop": true,
+"name": &"box",
+"speed": 5.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_acf4r"]
+texture = ExtResource("3_bbt4f")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3bl2x"]
+sources/0 = SubResource("TileSetAtlasSource_acf4r")
+
+[node name="Chapiteau" type="Node2D"]
+
+[node name="Sol" type="TileMapLayer" parent="."]
+scale = Vector2(4.8, 4.8)
+tile_map_data = PackedByteArray("AABVACUAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAADAAAAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAADAAQAAAAAAAAAAAADAAMAAAAAAAAAAAADAAIAAAAAAAAAAAADAAEAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAEAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_acf4r")
+occlusion_enabled = false
+
+[node name="Meuble" type="TileMapLayer" parent="."]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAANAAYAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_rsgux")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Meuble"]
+position = Vector2(371.6667, 148.33333)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ubwx5")
+animation = &"box"
+autoplay = "box"
+frame_progress = 0.43692523
+
+[node name="caisse" type="TileMapLayer" parent="."]
+scale = Vector2(8, 8)
+tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_3bl2x")
