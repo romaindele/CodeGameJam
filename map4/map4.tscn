@@ -1,10 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://c52na6gfn0v2n"]
+[gd_scene load_steps=5 format=4 uid="uid://c52na6gfn0v2n"]
 
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player.tscn" id="1_l1vrv"]
+[ext_resource type="Texture2D" uid="uid://c24vof0uscarc" path="res://map4/hautDeLaSalle.png" id="2_4yxwt"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qd4mr"]
+texture = ExtResource("2_4yxwt")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lixm6"]
+sources/0 = SubResource("TileSetAtlasSource_qd4mr")
 
 [node name="Map4" type="Node2D"]
 
 [node name="player" parent="." instance=ExtResource("1_l1vrv")]
+scale = Vector2(3, 3)
 
 [node name="Camera2D" type="Camera2D" parent="player"]
-zoom = Vector2(3.5, 3.5)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray("AAD2//r/AAAAAAAAAAD3//r/AAAAAAAAAAD4//r/AAAAAAAAAAD5//r/AAAAAAAAAAD6//r/AAAAAAAAAAD7//r/AAAAAAAAAAD8//r/AAAAAAAAAAD9//r/AAAAAAAAAAD+//r/AAAAAAAAAAD///r/AAAAAAAAAAAAAPr/AAAAAAAAAAABAPr/AAAAAAAAAAACAPr/AAAAAAAAAAADAPr/AAAAAAAAAAAEAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_lixm6")
