@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://jgb7xvpk6wr3" path="res://ghost/assets/GhostGround.png" id="1_3dhli"]
 [ext_resource type="Script" uid="uid://bfkbinh770m28" path="res://ghost/ghost.gd" id="1_xfa14"]
 [ext_resource type="Texture2D" uid="uid://j45novmlm4l7" path="res://ghost/assets/GhostTracks.png" id="2_f7rgg"]
-[ext_resource type="Texture2D" uid="uid://b4w32t6p2kjro" path="res://ghost/assets/GhostWalls.png" id="2_u5v24"]
+[ext_resource type="Texture2D" uid="uid://c7yf8h2u4r7af" path="res://ghost/assets/GhostWalls.png" id="2_u5v24"]
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player/player.tscn" id="3_f7rgg"]
 [ext_resource type="Texture2D" uid="uid://boraouyrewvca" path="res://ghost/assets/furnitures.png" id="4_cb38f"]
 [ext_resource type="PackedScene" uid="uid://c1k1ljiyhnvas" path="res://ghost/Lanterne.tscn" id="5_yx4rw"]
