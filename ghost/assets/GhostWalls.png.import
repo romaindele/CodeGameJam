@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://104cqvnaho4j"
+=======
+uid="uid://b4w32t6p2kjro"
+>>>>>>> e4e7cb64198e8915a0e2a6405d9e92ee1bfc9e15
 path="res://.godot/imported/GhostWalls.png-6fa63d7a9855c9ba89026ae2ff52969e.ctex"
 metadata={
 "vram_texture": false

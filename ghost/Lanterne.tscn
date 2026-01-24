@@ -1,5 +1,11 @@
+<<<<<<< HEAD
 [gd_scene load_steps=7 format=3 uid="uid://c1k1ljiyhnvas"]
 
+=======
+[gd_scene load_steps=8 format=3 uid="uid://c1k1ljiyhnvas"]
+
+[ext_resource type="Script" uid="uid://cufka8gcajr2m" path="res://ghost/lanterne.gd" id="1_bxa0u"]
+>>>>>>> e4e7cb64198e8915a0e2a6405d9e92ee1bfc9e15
 [ext_resource type="Texture2D" uid="uid://b2i3dooygxjts" path="res://ghost/assets/lanterne_off.png" id="1_qwq5s"]
 [ext_resource type="Texture2D" uid="uid://ca77h83j51c3s" path="res://ghost/assets/lanterne_on.png" id="2_bxa0u"]
 
@@ -32,19 +38,40 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
 
+<<<<<<< HEAD
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bxa0u"]
 
 [node name="Lanterne" type="StaticBody2D"]
 
 [node name="LanterneSprite" type="AnimatedSprite2D" parent="."]
+=======
+[sub_resource type="CircleShape2D" id="CircleShape2D_1pmvj"]
+radius = 22.090721
+
+[node name="Lanterne" type="Node2D"]
+script = ExtResource("1_bxa0u")
+
+[node name="LanterneSprite" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+>>>>>>> e4e7cb64198e8915a0e2a6405d9e92ee1bfc9e15
 sprite_frames = SubResource("SpriteFrames_1pmvj")
 animation = &"on"
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
+<<<<<<< HEAD
 position = Vector2(550, 333)
 scale = Vector2(8, 8)
 texture = SubResource("GradientTexture2D_qwq5s")
 
 [node name="LanterneCollision" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_bxa0u")
+=======
+position = Vector2(-1, 2)
+texture = SubResource("GradientTexture2D_qwq5s")
+
+[node name="ZoneDetection" type="Area2D" parent="."]
+
+[node name="LanterneCollision" type="CollisionShape2D" parent="ZoneDetection"]
+shape = SubResource("CircleShape2D_1pmvj")
+>>>>>>> e4e7cb64198e8915a0e2a6405d9e92ee1bfc9e15
 debug_color = Color(0.98821217, 0, 0.30966964, 0.41960785)
