@@ -1,7 +1,10 @@
 extends Node2D
 
-@onready var anim = $AnimatedSprite2D
+@onready var anim = $Node2D/AnimatedSprite2D
+@onready var ding = $Ding
+@onready var pouah = $Pouawawa
 
+var points_final : int = 0 
 var vitesse = 400
 var est_mort = false 
 var va_a_droite = false
@@ -29,8 +32,10 @@ func exploser():
 	vitesse = 0
 	
 	if est_nul:
+		pouah.play()
 		anim.play("mort_nul")
 	else:
+		ding.play()
 		anim.play("mort")
 	
 	var points_donnes = 0
@@ -51,6 +56,8 @@ func exploser():
 			4.5: points_donnes = 15
 			5.5: points_donnes = 10
 			_:   points_donnes = 10
+	
+	points_final = points_donnes
 	
 	var main = get_tree().current_scene
 	if main.has_method("ajouter_point"):
