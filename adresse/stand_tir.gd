@@ -20,7 +20,9 @@ var y_offset = 0.0
 var jeu_en_cours = false
 
 func _ready():
+	# On s'assure que le dossier de sauvegarde existe (optionnel mais propre)
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	viseur.show()
 	timer_bar.max_value = temps_total
 	timer_bar.value = temps_total
 	preparer_debut_jeu()
@@ -50,7 +52,7 @@ func _input(event):
 	if not jeu_en_cours:
 		return
 		
-	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed):
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		tirer()
 
 func ajouter_point(points):
@@ -85,7 +87,7 @@ func tirer():
 				cible_logique.exploser() 
 				
 				var points_reels = cible_logique.points_final
-				
+				ajouter_point(points_reels) # Ajout effectif au score
 				afficher_score_flottant(points_reels, cible_logique.global_position)
 
 	await get_tree().create_timer(0.3).timeout
@@ -98,11 +100,26 @@ func _on_game_timer_timeout():
 
 func finir_jeu():
 	jeu_en_cours = false
+	viseur.hide()
 	spawn_timer.stop() 
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	if has_node("%TimeLabel"):
 		%TimeLabel.text = "TEMPS ÉCOULÉ !"
+
+	# --- LOGIQUE DE LA MÉDAILLE ---
+	if score >= 1000:
+		sauvegarder_medaille()
+
+func sauvegarder_medaille():
+	var config = ConfigFile.new()
+	# On charge le fichier existant s'il y en a un pour ne pas effacer d'autres données
+	config.load("user://sauvegarde.cfg")
+	
+	# On enregistre la médaille
+	config.set_value("Progression", "medaille_or", true)
+	config.save("user://sauvegarde.cfg")
+	print("Médaille d'or sauvegardée !")
 
 func _on_spawn_timer_timeout():
 	if not jeu_en_cours:
@@ -123,7 +140,7 @@ func _on_spawn_timer_timeout():
 	if choix_etagere == etageres[1]:
 		nouvelle_cible.position = Vector2(-100, choix_etagere)
 		nouvelle_cible.va_a_droite = true 
-		nouvelle_cible.ready.connect(func(): nouvelle_cible.get_node("Node2D/AnimatedSprite2D").flip_h = true)
+		nouvelle_cible.ready.connect(func(): if nouvelle_cible.has_node("Node2D/AnimatedSprite2D"): nouvelle_cible.get_node("Node2D/AnimatedSprite2D").flip_h = true)
 	else:
 		nouvelle_cible.position = Vector2(1200, choix_etagere)
 		nouvelle_cible.va_a_droite = false
@@ -142,4 +159,5 @@ func afficher_score_flottant(valeur: int, pos: Vector2):
 	var txt = "+" + str(valeur) if valeur > 0 else str(valeur)
 	var col = Color.GREEN if valeur > 0 else Color.RED
 	
-	tf.setup(txt, col)
+	if tf.has_method("setup"):
+		tf.setup(txt, col)

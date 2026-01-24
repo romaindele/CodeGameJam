@@ -18,6 +18,7 @@ scale = Vector2(1.1267089, 0.6916503)
 texture = ExtResource("2_6hnml")
 
 [node name="Zone_CrossHair" type="Area2D" parent="."]
+visible = false
 z_index = 10
 position = Vector2(141, 301)
 scale = Vector2(2, 2)
