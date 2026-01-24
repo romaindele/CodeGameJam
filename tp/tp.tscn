@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j0pji"]
 size = Vector2(11, 10)
 
-[node name="tp" type="Area2D"]
+[node name="tp" type="Area2D" groups=["player"]]
 script = ExtResource("1_j0pji")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
