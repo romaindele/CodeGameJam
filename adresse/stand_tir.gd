@@ -1,10 +1,11 @@
 extends Node2D
 
 const CIBLE_SCENE = preload("res://adresse/Cible.tscn")
+const TEXTE_FLOTTANT_SCENE = preload("res://adresse/Texte_flottant.tscn")
 
 @onready var viseur = $Zone_CrossHair
 @onready var score_label = %ScoreLabel
-@onready var time_label = %TimeLabel
+@onready var timer_bar = %ProgressBar 
 @onready var game_timer = %GameTimer
 @onready var spawn_timer = %SpawnTimer
 @onready var son_tir = $SonTir
@@ -12,6 +13,7 @@ const CIBLE_SCENE = preload("res://adresse/Cible.tscn")
 
 var peut_tirer = true
 var cooldown_tir = 0.5
+var temps_total = 30.0 
 
 var score = 0
 var y_offset = 0.0
@@ -19,6 +21,8 @@ var jeu_en_cours = false
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	timer_bar.max_value = temps_total
+	timer_bar.value = temps_total
 	preparer_debut_jeu()
 
 func preparer_debut_jeu():
@@ -26,8 +30,8 @@ func preparer_debut_jeu():
 	jeu_en_cours = true
 	actualiser_ui()
 	
-	game_timer.start(30)
-	spawn_timer.start()  
+	game_timer.start(temps_total)
+	spawn_timer.start()
 
 func _process(_delta):
 	if not jeu_en_cours:
@@ -37,8 +41,10 @@ func _process(_delta):
 	viseur.position.x = mouse_pos.x
 	viseur.position.y = mouse_pos.y + y_offset
 
-	var temps_restant = int(game_timer.time_left)
-	time_label.text = "Temps: " + str(temps_restant) + "s"
+	var temps_restant = game_timer.time_left
+	timer_bar.value = temps_restant
+	var ratio = temps_restant / temps_total
+	timer_bar.modulate = Color(1.0 - ratio, ratio, 0) 
 
 func _input(event):
 	if not jeu_en_cours:
@@ -50,6 +56,8 @@ func _input(event):
 func ajouter_point(points):
 	if jeu_en_cours:
 		score += points
+		if score < 0:
+			score = 0
 		actualiser_ui()
 
 func actualiser_ui():
@@ -69,14 +77,19 @@ func tirer():
 	if ray.is_colliding():
 		var cible = ray.get_collider()
 		if cible != null:
-			if cible.has_method("exploser"):
-				cible.exploser()
-			elif cible.get_parent().has_method("exploser"):
-				cible.get_parent().exploser()
+			var cible_logique = cible
+			if not cible.has_method("exploser") and cible.get_parent().has_method("exploser"):
+				cible_logique = cible.get_parent()
+			
+			if cible_logique.has_method("exploser") and not cible_logique.est_mort:
+				cible_logique.exploser() 
+				
+				var points_reels = cible_logique.points_final
+				
+				afficher_score_flottant(points_reels, cible_logique.global_position)
 
 	await get_tree().create_timer(0.3).timeout
 	son_reload.play()
-
 	await get_tree().create_timer(cooldown_tir).timeout
 	peut_tirer = true
 
@@ -88,12 +101,8 @@ func finir_jeu():
 	spawn_timer.stop() 
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	time_label.text = "TEMPS ÉCOULÉ !"
-	print("Score final : ", score)
-
-	await get_tree().create_timer(3.0).timeout 
-
-	get_tree().change_scene_to_file("res://adresse/Map_hub_adresse.tscn")
+	if has_node("%TimeLabel"):
+		%TimeLabel.text = "TEMPS ÉCOULÉ !"
 
 func _on_spawn_timer_timeout():
 	if not jeu_en_cours:
@@ -114,9 +123,23 @@ func _on_spawn_timer_timeout():
 	if choix_etagere == etageres[1]:
 		nouvelle_cible.position = Vector2(-100, choix_etagere)
 		nouvelle_cible.va_a_droite = true 
-		nouvelle_cible.ready.connect(func(): nouvelle_cible.get_node("AnimatedSprite2D").flip_h = true)
+		nouvelle_cible.ready.connect(func(): nouvelle_cible.get_node("Node2D/AnimatedSprite2D").flip_h = true)
 	else:
 		nouvelle_cible.position = Vector2(1200, choix_etagere)
 		nouvelle_cible.va_a_droite = false
 	
 	add_child(nouvelle_cible)
+
+func _on_bouton_retour_hub_pressed() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().change_scene_to_file("res://adresse/Map_hub_adresse.tscn")
+
+func afficher_score_flottant(valeur: int, pos: Vector2):
+	var tf = TEXTE_FLOTTANT_SCENE.instantiate()
+	add_child(tf)
+	tf.position = pos + Vector2(-20, -40)
+	
+	var txt = "+" + str(valeur) if valeur > 0 else str(valeur)
+	var col = Color.GREEN if valeur > 0 else Color.RED
+	
+	tf.setup(txt, col)
