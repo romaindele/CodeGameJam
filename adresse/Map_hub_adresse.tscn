@@ -127,5 +127,5 @@ shape = SubResource("RectangleShape2D_asett")
 
 [node name="player" parent="." instance=ExtResource("3_xpbp3")]
 y_sort_enabled = true
-position = Vector2(1232, 1210)
+position = Vector2(1260, 1229)
 metadata/_edit_group_ = true

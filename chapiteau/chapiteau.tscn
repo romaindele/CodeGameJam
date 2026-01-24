@@ -1,10 +1,12 @@
-[gd_scene load_steps=21 format=4 uid="uid://d123ixh32ep1c"]
+[gd_scene load_steps=23 format=4 uid="uid://d123ixh32ep1c"]
 
 [ext_resource type="Texture2D" uid="uid://2n3n2utdqknt" path="res://chapiteau/img/sol.png" id="1_o6n3c"]
 [ext_resource type="Texture2D" uid="uid://bj2i4iju44cj2" path="res://chapiteau/img/valise.png" id="2_bbt4f"]
 [ext_resource type="Texture2D" uid="uid://ub3rjou5j24w" path="res://chapiteau/img/caisse.png" id="3_bbt4f"]
 [ext_resource type="Texture2D" uid="uid://bf1cdt1d133jk" path="res://chapiteau/img/caisse_bouge.png" id="3_ir4e1"]
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player/player.tscn" id="5_ir4e1"]
+[ext_resource type="PackedScene" uid="uid://cejf1e57he2j5" path="res://tp/tp.tscn" id="6_wjo5s"]
+[ext_resource type="PackedScene" uid="uid://c52na6gfn0v2n" path="res://map4/map4.tscn" id="7_acf4r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r4cra"]
 texture = ExtResource("1_o6n3c")
@@ -114,3 +116,10 @@ tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAA
 tile_set = SubResource("TileSet_3bl2x")
 
 [node name="player" parent="." instance=ExtResource("5_ir4e1")]
+position = Vector2(561, 90)
+
+[node name="tp" parent="." instance=ExtResource("6_wjo5s")]
+position = Vector2(879, 152)
+scale = Vector2(3, 3)
+cible_scene = ExtResource("7_acf4r")
+cible_position = Vector2(20, 50)

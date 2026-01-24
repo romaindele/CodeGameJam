@@ -1,10 +1,12 @@
-[gd_scene load_steps=11 format=4 uid="uid://c52na6gfn0v2n"]
+[gd_scene load_steps=15 format=4 uid="uid://c52na6gfn0v2n"]
 
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player/player.tscn" id="1_l1vrv"]
 [ext_resource type="Texture2D" uid="uid://bkv0eouo8c6yh" path="res://map4/mur.png" id="3_lixm6"]
 [ext_resource type="Texture2D" uid="uid://ci55j61tqy16s" path="res://map4/sol2.png" id="3_qd4mr"]
 [ext_resource type="PackedScene" uid="uid://cejf1e57he2j5" path="res://tp/tp.tscn" id="4_lixm6"]
 [ext_resource type="PackedScene" uid="uid://d123ixh32ep1c" path="res://chapiteau/chapiteau.tscn" id="4_p3ohp"]
+[ext_resource type="PackedScene" uid="uid://byt0yh0gbt1d0" path="res://adresse/Map_hub_adresse.tscn" id="6_6s7ya"]
+[ext_resource type="PackedScene" uid="uid://b28x5mv2najo6" path="res://ghost/Ghost.tscn" id="7_73c6o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p3ohp"]
 texture = ExtResource("3_lixm6")
@@ -27,6 +29,18 @@ outline_color = Color(0, 0, 0, 1)
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(2, 2)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6s7ya"]
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_premh"]
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 1)
+
 [node name="Map4" type="Node2D" groups=["player"]]
 
 [node name="TileMapLayer_mur" type="TileMapLayer" parent="."]
@@ -40,26 +54,53 @@ tile_map_data = PackedByteArray("AAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAABAAkAAAAAAAA
 tile_set = SubResource("TileSet_p3ohp")
 
 [node name="tp" parent="." instance=ExtResource("4_lixm6")]
-position = Vector2(118, 174)
+position = Vector2(329, -89)
 scale = Vector2(3, 3)
 cible_scene = ExtResource("4_p3ohp")
-cible_position = Vector2(-100, 500)
+cible_position = Vector2(829, 57)
 
 [node name="player" parent="." instance=ExtResource("1_l1vrv")]
 z_index = 10
-position = Vector2(1, 2)
+position = Vector2(-203, 46)
 scale = Vector2(3, 3)
 up_direction = Vector2(0.9997224, -0.023560125)
 
 [node name="Label" type="Label" parent="."]
-offset_left = -119.0
-offset_top = 216.0
-offset_right = 170.0
-offset_bottom = 317.0
-text = "Le but est de trouver le bon tp sur la map, revenez ici lorsque vous avez trouvé le chapeau magique, sans mourir évidemment :p
-
-SI ça marche pas ce sera juste un hub tant pis"
+offset_left = 275.0
+offset_top = -143.0
+offset_right = 396.0
+offset_bottom = -111.0
+text = "Chapiteau"
 label_settings = SubResource("LabelSettings_p3ohp")
 horizontal_alignment = 1
 vertical_alignment = 3
 autowrap_mode = 2
+
+[node name="tp2" parent="." instance=ExtResource("4_lixm6")]
+position = Vector2(152, -91)
+scale = Vector2(3, 3)
+cible_scene = ExtResource("6_6s7ya")
+cible_position = Vector2(28, 19)
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 121.0
+offset_top = -139.0
+offset_right = 183.0
+offset_bottom = -116.0
+text = "Adresse"
+label_settings = SubResource("LabelSettings_6s7ya")
+horizontal_alignment = 1
+
+[node name="tp3" parent="." instance=ExtResource("4_lixm6")]
+position = Vector2(239, 14)
+scale = Vector2(3, 3)
+cible_scene = ExtResource("7_73c6o")
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 186.0
+offset_top = -38.0
+offset_right = 296.0
+offset_bottom = -15.0
+text = "Train fantôme"
+label_settings = SubResource("LabelSettings_premh")
+horizontal_alignment = 1
