@@ -3,14 +3,17 @@ extends CharacterBody2D
 const SPEED = 300.0
 @onready var sprite = $Sprite2D
 
-# L'endroit où le perso doit aller
-var endroit_cible:Vector2 # J'lui donne pas de valeur direct pour pas que le player se déplace sans qu'on lui ai dit
+var endroit_cible: Vector2
+var temps_anime = 0.0
 
 func _ready():
 	endroit_cible = global_position
-	add_to_group("players")
+	sprite.hframes = 4
+	sprite.vframes = 2
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	var souris_pos = get_global_mouse_position()
+	
 	# stopper quand c un menu
 	if get_tree().current_scene.get_node("InterfaceDialogue").visible:
 		velocity = Vector2.ZERO 
@@ -18,10 +21,7 @@ func _physics_process(_delta):
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		endroit_cible = get_global_mouse_position()
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
-		verifier_interaction()
 
-	var direction = global_position.direction_to(endroit_cible)
 	var distance = global_position.distance_to(endroit_cible)
 	if distance>5: # Si je mets pas ça l'image bug à mort sur elle même à l'arrivée
 		velocity= direction * SPEED
@@ -41,6 +41,23 @@ func _physics_process(_delta):
 
 	if doit_etre_derriere:
 		z_index = -1 
+	
+	if distance > 5:
+		var dir_vers_destination = global_position.direction_to(endroit_cible)
+		velocity = dir_vers_destination * SPEED
+		
+		temps_anime += delta * 10
+		
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			var dir_souris = global_position.direction_to(souris_pos)
+			update_sprite_direction(dir_souris)
+		else:
+			update_sprite_direction(dir_vers_destination)
+			
+		move_and_slide()
+		
+		if get_real_velocity().length() < 10:
+			endroit_cible = global_position
 	else:
 		z_index = 1
 
