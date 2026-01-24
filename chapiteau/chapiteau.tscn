@@ -1,9 +1,22 @@
-[gd_scene load_steps=20 format=4 uid="uid://d123ixh32ep1c"]
+[gd_scene load_steps=49 format=4 uid="uid://d123ixh32ep1c"]
 
 [ext_resource type="Texture2D" uid="uid://2n3n2utdqknt" path="res://chapiteau/img/sol.png" id="1_o6n3c"]
 [ext_resource type="Texture2D" uid="uid://bj2i4iju44cj2" path="res://chapiteau/img/valise.png" id="2_bbt4f"]
 [ext_resource type="Texture2D" uid="uid://ub3rjou5j24w" path="res://chapiteau/img/caisse.png" id="3_bbt4f"]
 [ext_resource type="Texture2D" uid="uid://bf1cdt1d133jk" path="res://chapiteau/img/caisse_bouge.png" id="3_ir4e1"]
+[ext_resource type="Texture2D" uid="uid://c7igmiqse8aob" path="res://chapiteau/img/canon.png" id="4_acf4r"]
+[ext_resource type="Texture2D" uid="uid://vi5sjd6vgmur" path="res://chapiteau/img/quille_mid.png" id="4_amuc4"]
+[ext_resource type="Texture2D" uid="uid://ba1uorhfjsw7k" path="res://chapiteau/img/pied.png" id="5_3bl2x"]
+[ext_resource type="Texture2D" uid="uid://cckbcqas8nt3i" path="res://chapiteau/img/quille_terre.png" id="5_3cfd0"]
+[ext_resource type="Texture2D" uid="uid://cat5ukcwkynxc" path="res://chapiteau/img/poussin.png" id="6_rsgux"]
+[ext_resource type="Texture2D" uid="uid://qr3sbmcqhlup" path="res://chapiteau/img/circle.png" id="7_2yoem"]
+[ext_resource type="Texture2D" uid="uid://b82xjcslolxfg" path="res://chapiteau/img/spider1.png" id="8_rsgux"]
+[ext_resource type="Texture2D" uid="uid://cpjkgwdhxvp2p" path="res://chapiteau/img/spider2.png" id="9_2yoem"]
+[ext_resource type="Texture2D" uid="uid://bq4va46lntoxs" path="res://chapiteau/img/quille_droite.png" id="12_01la3"]
+[ext_resource type="Texture2D" uid="uid://ss6kvcskisur" path="res://chapiteau/img/quille_gauche.png" id="13_ubwx5"]
+[ext_resource type="Script" uid="uid://bpubmi87cvsot" path="res://chapiteau/static_body_2d.gd" id="15_01la3"]
+[ext_resource type="Texture2D" uid="uid://bhe4rk0nxu6pv" path="res://chapiteau/img/Clown_Sprite.png" id="16_ubwx5"]
+[ext_resource type="AudioStream" uid="uid://cjro4hht7hbg0" path="res://chapiteau/img/rire_demon.mp3" id="17_ubwx5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r4cra"]
 texture = ExtResource("1_o6n3c")
@@ -25,9 +38,236 @@ texture = ExtResource("2_bbt4f")
 texture = ExtResource("3_bbt4f")
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akjqw"]
+texture = ExtResource("4_amuc4")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gubjc"]
+texture = ExtResource("5_3cfd0")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oxoq3"]
+texture = ExtResource("4_acf4r")
+18:8/0 = 0
+19:8/0 = 0
+20:8/0 = 0
+21:8/0 = 0
+22:8/0 = 0
+23:8/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+20:9/0 = 0
+21:9/0 = 0
+22:9/0 = 0
+23:9/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+16:10/0 = 0
+17:10/0 = 0
+18:10/0 = 0
+19:10/0 = 0
+20:10/0 = 0
+21:10/0 = 0
+22:10/0 = 0
+23:10/0 = 0
+12:11/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+15:11/0 = 0
+16:11/0 = 0
+17:11/0 = 0
+18:11/0 = 0
+19:11/0 = 0
+20:11/0 = 0
+21:11/0 = 0
+22:11/0 = 0
+23:11/0 = 0
+10:12/0 = 0
+11:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+15:12/0 = 0
+16:12/0 = 0
+17:12/0 = 0
+18:12/0 = 0
+19:12/0 = 0
+20:12/0 = 0
+21:12/0 = 0
+22:12/0 = 0
+23:12/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+14:13/0 = 0
+15:13/0 = 0
+16:13/0 = 0
+17:13/0 = 0
+18:13/0 = 0
+19:13/0 = 0
+20:13/0 = 0
+21:13/0 = 0
+22:13/0 = 0
+23:13/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+14:14/0 = 0
+15:14/0 = 0
+16:14/0 = 0
+17:14/0 = 0
+18:14/0 = 0
+19:14/0 = 0
+20:14/0 = 0
+21:14/0 = 0
+22:14/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+13:15/0 = 0
+14:15/0 = 0
+15:15/0 = 0
+16:15/0 = 0
+17:15/0 = 0
+18:15/0 = 0
+19:15/0 = 0
+20:15/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+10:16/0 = 0
+11:16/0 = 0
+12:16/0 = 0
+13:16/0 = 0
+14:16/0 = 0
+15:16/0 = 0
+16:16/0 = 0
+17:16/0 = 0
+18:16/0 = 0
+19:16/0 = 0
+20:16/0 = 0
+21:16/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+13:17/0 = 0
+14:17/0 = 0
+15:17/0 = 0
+16:17/0 = 0
+17:17/0 = 0
+18:17/0 = 0
+19:17/0 = 0
+20:17/0 = 0
+21:17/0 = 0
+7:18/0 = 0
+8:18/0 = 0
+9:18/0 = 0
+10:18/0 = 0
+11:18/0 = 0
+12:18/0 = 0
+13:18/0 = 0
+14:18/0 = 0
+15:18/0 = 0
+16:18/0 = 0
+17:18/0 = 0
+18:18/0 = 0
+19:18/0 = 0
+20:18/0 = 0
+21:18/0 = 0
+7:19/0 = 0
+8:19/0 = 0
+9:19/0 = 0
+10:19/0 = 0
+11:19/0 = 0
+12:19/0 = 0
+13:19/0 = 0
+14:19/0 = 0
+15:19/0 = 0
+16:19/0 = 0
+17:19/0 = 0
+18:19/0 = 0
+19:19/0 = 0
+20:19/0 = 0
+21:19/0 = 0
+8:20/0 = 0
+9:20/0 = 0
+10:20/0 = 0
+11:20/0 = 0
+12:20/0 = 0
+13:20/0 = 0
+14:20/0 = 0
+15:20/0 = 0
+16:20/0 = 0
+17:20/0 = 0
+18:20/0 = 0
+19:20/0 = 0
+20:20/0 = 0
+8:21/0 = 0
+9:21/0 = 0
+10:21/0 = 0
+11:21/0 = 0
+12:21/0 = 0
+13:21/0 = 0
+14:21/0 = 0
+15:21/0 = 0
+16:21/0 = 0
+17:21/0 = 0
+18:21/0 = 0
+19:21/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vb3tb"]
+texture = ExtResource("5_3bl2x")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_amuc4"]
+texture = ExtResource("6_rsgux")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3cfd0"]
+texture = ExtResource("7_2yoem")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r1iof"]
+texture = ExtResource("8_rsgux")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oa3nr"]
+texture = ExtResource("9_2yoem")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8jc80"]
+texture = ExtResource("12_01la3")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2ifjj"]
+texture = ExtResource("13_ubwx5")
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_rsgux"]
 sources/0 = SubResource("TileSetAtlasSource_3bl2x")
 sources/1 = SubResource("TileSetAtlasSource_ir4e1")
+sources/2 = SubResource("TileSetAtlasSource_oxoq3")
+sources/3 = SubResource("TileSetAtlasSource_vb3tb")
+sources/4 = SubResource("TileSetAtlasSource_amuc4")
+sources/5 = SubResource("TileSetAtlasSource_3cfd0")
+sources/6 = SubResource("TileSetAtlasSource_r1iof")
+sources/7 = SubResource("TileSetAtlasSource_oa3nr")
+sources/8 = SubResource("TileSetAtlasSource_8jc80")
+sources/9 = SubResource("TileSetAtlasSource_2ifjj")
+sources/10 = SubResource("TileSetAtlasSource_akjqw")
+sources/11 = SubResource("TileSetAtlasSource_gubjc")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2yoem"]
 atlas = ExtResource("3_ir4e1")
@@ -83,8 +323,41 @@ animations = [{
 texture = ExtResource("3_bbt4f")
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01la3"]
+texture = ExtResource("4_acf4r")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ubwx5"]
+texture = ExtResource("7_2yoem")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nf65y"]
+texture = ExtResource("5_3bl2x")
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_3bl2x"]
 sources/0 = SubResource("TileSetAtlasSource_acf4r")
+sources/1 = SubResource("TileSetAtlasSource_01la3")
+sources/2 = SubResource("TileSetAtlasSource_ubwx5")
+sources/3 = SubResource("TileSetAtlasSource_nf65y")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf65y"]
+atlas = ExtResource("16_ubwx5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1iof"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nf65y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oa3nr"]
+size = Vector2(57, 68)
 
 [node name="Chapiteau" type="Node2D"]
 
@@ -96,7 +369,7 @@ occlusion_enabled = false
 
 [node name="Meuble" type="TileMapLayer" parent="."]
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAANAAYAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAANAAYAAAAAAAAAAAAFAAIAAwAAAAAAAAAFAAEAAwAAAAAAAAAFAAAABQAAAAAAAAACAAAABQAAAAAAAAACAAEAAwAAAAAAAAAWAAAABgAAAAAAAAAXAAAABwAAAAAAAAAXAAEABwAAAAAAAAAAAAwABgAAAAAAAAAAAAsABwAAAAAAAAAGAAEABgAAAAAAAAABAAAABwAAAAAAAAABAAcACwAAAAAAAAAAAAcACAAAAAAAAAAAAAYACQAAAAAAAAA=")
 tile_set = SubResource("TileSet_rsgux")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Meuble"]
@@ -109,5 +382,65 @@ frame_progress = 0.43692523
 
 [node name="caisse" type="TileMapLayer" parent="."]
 scale = Vector2(8, 8)
-tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAQAAQAAAAAAAAABAAAAAgAAAAAAAAABAAEAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_3bl2x")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+input_pickable = true
+script = ExtResource("15_01la3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D"]
+position = Vector2(586, 299.99997)
+scale = Vector2(2.90625, 3.15625)
+sprite_frames = SubResource("SpriteFrames_r1iof")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(587.5, 298)
+shape = SubResource("RectangleShape2D_oa3nr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="StaticBody2D"]
+
+[node name="Panel" type="Panel" parent="StaticBody2D/CanvasLayer"]
+offset_left = 478.0
+offset_top = -65.0
+offset_right = 518.0
+offset_bottom = -25.0
+
+[node name="Label" type="Label" parent="StaticBody2D/CanvasLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -187.0
+offset_top = 259.0
+offset_right = -147.0
+offset_bottom = 296.0
+
+[node name="Button" type="Button" parent="StaticBody2D/CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 473.0
+offset_right = 216.0
+offset_bottom = 504.0
+text = "Valider"
+
+[node name="LineEdit" type="LineEdit" parent="StaticBody2D/CanvasLayer/Panel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -47.0
+offset_top = 473.0
+offset_right = 135.5625
+offset_bottom = 504.0
+
+[node name="Button2" type="Button" parent="StaticBody2D/CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 473.0
+offset_right = 285.0
+offset_bottom = 504.0
+text = "Quitter"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="StaticBody2D"]
+stream = ExtResource("17_ubwx5")
+volume_db = 0.915
+
+[connection signal="pressed" from="StaticBody2D/CanvasLayer/Panel/Button" to="StaticBody2D" method="_on_button_valider_pressed"]
+[connection signal="pressed" from="StaticBody2D/CanvasLayer/Panel/Button2" to="StaticBody2D" method="_on_button_quitter_pressed"]
