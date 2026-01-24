@@ -1,13 +1,46 @@
-[gd_scene load_steps=7 format=3 uid="uid://xedbrnwuafns"]
+[gd_scene load_steps=15 format=3 uid="uid://xedbrnwuafns"]
 
 [ext_resource type="Script" uid="uid://cngsuwu7gjo8k" path="res://adresse/stand_tir.gd" id="1_xbpcu"]
 [ext_resource type="Texture2D" uid="uid://b7vah87xox08k" path="res://adresse/assets/fond.png" id="2_6hnml"]
 [ext_resource type="Texture2D" uid="uid://dsrldq8j0ygsb" path="res://adresse/assets/crosshair.png" id="2_xbpcu"]
+[ext_resource type="Texture2D" uid="uid://ch2npr2oqqaen" path="res://adresse/assets/sprite_medal0.png" id="4_gobq0"]
 [ext_resource type="AudioStream" uid="uid://b744k2jp2n18c" path="res://adresse/assets/sontir.mp3" id="4_vt2ir"]
 [ext_resource type="AudioStream" uid="uid://bfccjh8jwywa3" path="res://adresse/assets/reload.mp3" id="5_6hnml"]
+[ext_resource type="Texture2D" uid="uid://b2wfkfnax6f3m" path="res://adresse/assets/sprite_medal1.png" id="5_dijdl"]
+[ext_resource type="Texture2D" uid="uid://bd3sbnt6sqc87" path="res://adresse/assets/sprite_medal2.png" id="6_nbaq0"]
+[ext_resource type="Texture2D" uid="uid://b4gsxx7mb6roe" path="res://adresse/assets/sprite_medal3.png" id="7_42068"]
+[ext_resource type="Texture2D" uid="uid://c6eaec65oh2x7" path="res://adresse/assets/sprite_medal4.png" id="8_ghnwl"]
+[ext_resource type="Texture2D" uid="uid://dhl0plmllma6q" path="res://adresse/assets/sprite_medal5.png" id="9_a37ou"]
+[ext_resource type="AudioStream" uid="uid://weqhpihf1i65" path="res://adresse/assets/fond.mp3" id="12_dijdl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tcwwm"]
 radius = 2.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b1gh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_gobq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dijdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nbaq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_42068")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ghnwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_a37ou")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_xbpcu")
@@ -47,16 +80,24 @@ wait_time = 60.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
+[node name="Medaille" type="AnimatedSprite2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(564, 334)
+scale = Vector2(15, 15)
+sprite_frames = SubResource("SpriteFrames_7b1gh")
+frame = 5
+frame_progress = 1.0
+
 [node name="BoutonRetourHub" type="Button" parent="CanvasLayer"]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -48.0
-offset_top = -60.0
-offset_right = 54.0
-offset_bottom = -10.0
+offset_left = -59.0
+offset_top = -58.0
+offset_right = 43.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 text = "Quitter"
@@ -108,6 +149,11 @@ stream = ExtResource("4_vt2ir")
 
 [node name="SonReload" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_6hnml")
+
+[node name="Fond" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_dijdl")
+volume_db = -30.0
+autoplay = true
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

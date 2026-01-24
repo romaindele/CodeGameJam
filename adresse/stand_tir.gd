@@ -10,6 +10,7 @@ const TEXTE_FLOTTANT_SCENE = preload("res://adresse/Texte_flottant.tscn")
 @onready var spawn_timer = %SpawnTimer
 @onready var son_tir = $SonTir
 @onready var son_reload = $SonReload
+@onready var sprite_medaille = $CanvasLayer/Medaille
 
 var peut_tirer = true
 var cooldown_tir = 0.5
@@ -20,7 +21,6 @@ var y_offset = 0.0
 var jeu_en_cours = false
 
 func _ready():
-	# On s'assure que le dossier de sauvegarde existe (optionnel mais propre)
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	viseur.show()
 	timer_bar.max_value = temps_total
@@ -107,16 +107,23 @@ func finir_jeu():
 	if has_node("%TimeLabel"):
 		%TimeLabel.text = "TEMPS ÉCOULÉ !"
 
-	# --- LOGIQUE DE LA MÉDAILLE ---
 	if score >= 1000:
 		sauvegarder_medaille()
-
+		
+		if sprite_medaille:
+			sprite_medaille.show()
+			sprite_medaille.play("default") 
+			sprite_medaille.scale = Vector2(0, 0)
+			
+			var cible_scale = 10.0 
+			
+			var tw = create_tween()
+			tw.tween_property(sprite_medaille, "scale", Vector2(cible_scale, cible_scale), 0.8).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+			
 func sauvegarder_medaille():
 	var config = ConfigFile.new()
-	# On charge le fichier existant s'il y en a un pour ne pas effacer d'autres données
 	config.load("user://sauvegarde.cfg")
 	
-	# On enregistre la médaille
 	config.set_value("Progression", "medaille_or", true)
 	config.save("user://sauvegarde.cfg")
 	print("Médaille d'or sauvegardée !")
