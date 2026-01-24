@@ -1,10 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://cdms7yqy5eybn"]
+[gd_scene load_steps=3 format=3 uid="uid://cdms7yqy5eybn"]
 
 [ext_resource type="Texture2D" uid="uid://d14sixehirwxy" path="res://chapiteau/img/FondChapiteau.png" id="1_nv35k"]
+[ext_resource type="PackedScene" uid="uid://bymxumd84urxm" path="res://chapiteau/foulard_l.tscn" id="2_w5je7"]
 
 [node name="EnigmeValise" type="Node2D"]
 
 [node name="FondChapiteau" type="Sprite2D" parent="."]
-position = Vector2(617.00006, 296)
-scale = Vector2(1.0408573, 0.92939824)
+position = Vector2(573, 335)
+scale = Vector2(0.9729729, 0.7708333)
 texture = ExtResource("1_nv35k")
+
+[node name="Foulard_L" parent="." instance=ExtResource("2_w5je7")]
+position = Vector2(381, 335)
+scale = Vector2(25, 25)
+
+[node name="ZoneGrille" type="Node2D" parent="."]
+position = Vector2(425, 298)

@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://g7yimmk0unpb"]
+
+[ext_resource type="PackedScene" uid="uid://dkcu1hp1ie783" path="res://chapiteau/radeau.tscn" id="1_hvelg"]
+[ext_resource type="Script" uid="uid://d3rdbloxdgbtb" path="res://chapiteau/jeu_traversee.gd" id="1_l58s4"]
+[ext_resource type="PackedScene" uid="uid://sys6ooqon4do" path="res://chapiteau/personnage.tscn" id="2_6cmuy"]
+
+[node name="JeuTraversee" type="Node2D"]
+script = ExtResource("1_l58s4")
+
+[node name="Radeau" parent="." instance=ExtResource("1_hvelg")]
+position = Vector2(60, 55)
+
+[node name="BoutonTraverser" type="Button" parent="."]
+offset_left = 374.0
+offset_top = 513.0
+offset_right = 504.0
+offset_bottom = 613.0
+text = "coucou"
+
+[node name="PlacesRiveGauche" type="Node2D" parent="."]
+
+[node name="P1" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(183, 159)
+
+[node name="P2" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(163, 204)
+
+[node name="P3" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(121, 279)
+
+[node name="P4" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(21, 254)
+type = "loup"
+
+[node name="P5" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(52, 181)
+type = "loup"
+
+[node name="P6" parent="PlacesRiveGauche" instance=ExtResource("2_6cmuy")]
+position = Vector2(110, 96)
+type = "loup"
+
+[node name="PlacesRiveDroite" type="Node2D" parent="."]
+
+[node name="P1" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(1110, 149)
+
+[node name="P2" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(1090, 194)
+
+[node name="P3" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(1048, 269)
+
+[node name="P4" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(948, 244)
+type = "loup"
+
+[node name="P5" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(979, 171)
+type = "loup"
+
+[node name="P6" parent="PlacesRiveDroite" instance=ExtResource("2_6cmuy")]
+position = Vector2(1037, 86)
+type = "loup"
+
+[connection signal="pressed" from="BoutonTraverser" to="." method="_on_bouton_traverser_pressed"]

@@ -8,3 +8,5 @@ script = ExtResource("1_rdg2o")
 [node name="ZoneInteraction" type="Area2D" parent="."]
 
 [node name="Visuel" type="Sprite2D" parent="."]
+
+[connection signal="input_event" from="ZoneInteraction" to="." method="_on_zone_interaction_input_event"]

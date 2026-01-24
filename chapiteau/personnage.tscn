@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://sys6ooqon4do"]
+
+[ext_resource type="Script" uid="uid://d1gwl4nufhhtc" path="res://chapiteau/personnage.gd" id="1_4a5p7"]
+[ext_resource type="Texture2D" uid="uid://cat5ukcwkynxc" path="res://chapiteau/img/poussin.png" id="1_srttt"]
+[ext_resource type="Texture2D" uid="uid://cjexrqtleeuni" path="res://chapiteau/img/loup.png" id="2_4a5p7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilr77"]
+size = Vector2(4, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x5av3"]
+size = Vector2(2, 2.6666656)
+
+[node name="Personnage" type="Area2D"]
+z_index = 100
+script = ExtResource("1_4a5p7")
+
+[node name="SpriteMouton" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("1_srttt")
+centered = false
+
+[node name="SpriteLoup" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_4a5p7")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(21, 28.5)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_ilr77")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(21.000004, 23.999998)
+scale = Vector2(9, 9)
+shape = SubResource("RectangleShape2D_x5av3")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
