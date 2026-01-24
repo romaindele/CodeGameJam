@@ -15,7 +15,7 @@ func _physics_process(delta):
 	var souris_pos = get_global_mouse_position()
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		endroit_cible = souris_pos
+		endroit_cible = get_global_mouse_position()
 
 	var distance = global_position.distance_to(endroit_cible)
 	
