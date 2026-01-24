@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://dgrts4rcp6aww"]
+
+[ext_resource type="Script" uid="uid://de85g6m7i0kkk" path="res://ghost/staff.gd" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://cdjkw8scykici" path="res://ghost/assets/GhostSuspect.png" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://do40ni505s4qj" path="res://ghost/ChatBox.tscn" id="3_dvd0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(28, 25.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa7uy"]
+size = Vector2(35, 32)
+
+[node name="Staff" type="CharacterBody2D" node_paths=PackedStringArray("zone_chat")]
+script = ExtResource("1_glv2v")
+zone_chat = NodePath("StaffChat")
+
+[node name="StaffCollision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="StaffSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_uu6xs")
+
+[node name="ChatBox" parent="." instance=ExtResource("3_dvd0d")]
+
+[node name="StaffChat" type="Area2D" parent="."]
+
+[node name="AreaCollision" type="CollisionShape2D" parent="StaffChat"]
+shape = SubResource("RectangleShape2D_pa7uy")

@@ -12,6 +12,7 @@ var est_allumee = false
 signal lanterne_allumee_confirmation
 
 func _ready():
+	add_to_group("lanternes")
 	lumiere.enabled = false
 	zone.body_entered.connect(_on_joueur_entre)
 	zone.body_exited.connect(_on_joueur_sort)
