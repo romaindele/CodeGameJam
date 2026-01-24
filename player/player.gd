@@ -3,12 +3,13 @@ extends CharacterBody2D
 const SPEED = 300.0
 @onready var sprite = $Sprite2D
 
-# L'endroit où le perso doit aller
-var endroit_cible:Vector2 # J'lui donne pas de valeur direct pour pas que le player se déplace sans qu'on lui ai dit
+var endroit_cible: Vector2
+var temps_anime = 0.0
 
 func _ready():
 	endroit_cible = global_position
-	add_to_group("players")
+	sprite.hframes = 4
+	sprite.vframes = 2
 
 func _physics_process(_delta):
 	# stopper quand c un menu
@@ -18,11 +19,25 @@ func _physics_process(_delta):
 	
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		endroit_cible = get_global_mouse_position()
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
-		verifier_interaction()
 
-	var direction = global_position.direction_to(endroit_cible)
 	var distance = global_position.distance_to(endroit_cible)
+	
+	if distance > 5:
+		var dir_vers_destination = global_position.direction_to(endroit_cible)
+		velocity = dir_vers_destination * SPEED
+		
+		temps_anime += delta * 10
+		
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			var dir_souris = global_position.direction_to(souris_pos)
+			update_sprite_direction(dir_souris)
+		else:
+			update_sprite_direction(dir_vers_destination)
+			
+		move_and_slide()
+		
+		if get_real_velocity().length() < 10:
+			endroit_cible = global_position
 	if distance>5: # Si je mets pas ça l'image bug à mort sur elle même à l'arrivée
 		velocity= direction * SPEED
 		update_sprite_animation(direction)
@@ -42,6 +57,28 @@ func _physics_process(_delta):
 	if doit_etre_derriere:
 		z_index = -1 
 	else:
+		velocity = Vector2.ZERO
+		sprite.frame_coords.x = 0
+		temps_anime = 0
+		
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			var dir_souris = global_position.direction_to(souris_pos)
+			update_sprite_direction(dir_souris)
+
+func update_sprite_direction(dir):
+	if dir.y < 0:
+		sprite.frame_coords.y = 1 # Dos
+	else:
+		sprite.frame_coords.y = 0 # Face
+
+	var frame_boucle = int(temps_anime) % 4 
+
+	if abs(dir.x) > abs(dir.y):
+		sprite.frame_coords.x = frame_boucle 
+		sprite.flip_h = (dir.x < 0)
+	else:
+		sprite.frame_coords.x = frame_boucle
+		sprite.flip_h = false
 		z_index = 1
 
 # C'est juste la fonction pour change le sprite au déplacement, normalement j'aurai jamais besoin de revenir dessus sauf si je veux bouger les pieds etc
