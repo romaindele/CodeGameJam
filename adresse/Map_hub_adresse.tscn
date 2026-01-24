@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=4 uid="uid://byt0yh0gbt1d0"]
 
 [ext_resource type="Texture2D" uid="uid://jgb7xvpk6wr3" path="res://ghost/assets/GhostGround.png" id="1_u5rr0"]
-[ext_resource type="Texture2D" uid="uid://104cqvnaho4j" path="res://ghost/assets/GhostWalls.png" id="2_xpbp3"]
+[ext_resource type="Texture2D" uid="uid://c7yf8h2u4r7af" path="res://ghost/assets/GhostWalls.png" id="2_xpbp3"]
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player/player.tscn" id="3_xpbp3"]
 [ext_resource type="Script" uid="uid://ddoonruaj0be3" path="res://adresse/zone_stand_tir.gd" id="4_01biq"]
 [ext_resource type="Texture2D" uid="uid://68gunnh3rrso" path="res://adresse/assets/standtir.png" id="5_olqy4"]
@@ -129,5 +129,3 @@ shape = SubResource("RectangleShape2D_asett")
 y_sort_enabled = true
 position = Vector2(1232, 1210)
 metadata/_edit_group_ = true
-
-[node name="Camera2D" type="Camera2D" parent="player"]

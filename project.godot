@@ -15,6 +15,12 @@ run/main_scene="uid://d123ixh32ep1c"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
+[importer_defaults]
+
+animation_library={
+&"import_script/path": "uid://s2aixo51cxqk"
+}
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

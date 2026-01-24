@@ -8,22 +8,14 @@ func _input_event(_viewport, event, _shape_idx):
 		var player = get_tree().get_first_node_in_group("player")
 		
 		if player:
+			# CAS 1 : Changement de scène
 			if cible_scene != null:
+				# On colle un "post-it" sur la racine du jeu avec la position
+				get_tree().root.set_meta("pos_tp", cible_position)
 				get_tree().change_scene_to_packed(cible_scene)
+			
+			# CAS 2 : TP local
 			else:
-				# --- LA SEQUENCE DE TP MAGIQUE ---
-				
-				# 1. On change la position (Le saut)
 				player.global_position = cible_position
-				
-				# 2. On change la destination dans son script (Il croit qu'il est arrivé)
 				player.endroit_cible = cible_position
-				
-				# 3. On coupe sa vitesse net (Il ne glisse plus)
 				player.velocity = Vector2.ZERO
-				
-				# 4. On force la mise à jour immédiate pour le moteur physique
-				if player.has_method("move_and_slide"):
-					player.move_and_slide()
-				
-				print("TP Instantané vers : ", cible_position)

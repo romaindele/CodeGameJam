@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=4 uid="uid://c52na6gfn0v2n"]
+[gd_scene load_steps=11 format=4 uid="uid://c52na6gfn0v2n"]
 
 [ext_resource type="PackedScene" uid="uid://b55ooegqh5gtk" path="res://player/player.tscn" id="1_l1vrv"]
 [ext_resource type="Texture2D" uid="uid://bkv0eouo8c6yh" path="res://map4/mur.png" id="3_lixm6"]
 [ext_resource type="Texture2D" uid="uid://ci55j61tqy16s" path="res://map4/sol2.png" id="3_qd4mr"]
 [ext_resource type="PackedScene" uid="uid://cejf1e57he2j5" path="res://tp/tp.tscn" id="4_lixm6"]
+[ext_resource type="PackedScene" uid="uid://d123ixh32ep1c" path="res://chapiteau/chapiteau.tscn" id="4_p3ohp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p3ohp"]
 texture = ExtResource("3_lixm6")
@@ -20,6 +21,12 @@ texture = ExtResource("3_qd4mr")
 [sub_resource type="TileSet" id="TileSet_p3ohp"]
 sources/0 = SubResource("TileSetAtlasSource_lixm6")
 
+[sub_resource type="LabelSettings" id="LabelSettings_p3ohp"]
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
 [node name="Map4" type="Node2D" groups=["player"]]
 
 [node name="TileMapLayer_mur" type="TileMapLayer" parent="."]
@@ -35,6 +42,8 @@ tile_set = SubResource("TileSet_p3ohp")
 [node name="tp" parent="." instance=ExtResource("4_lixm6")]
 position = Vector2(118, 174)
 scale = Vector2(3, 3)
+cible_scene = ExtResource("4_p3ohp")
+cible_position = Vector2(-100, 500)
 
 [node name="player" parent="." instance=ExtResource("1_l1vrv")]
 z_index = 10
@@ -42,9 +51,15 @@ position = Vector2(1, 2)
 scale = Vector2(3, 3)
 up_direction = Vector2(0.9997224, -0.023560125)
 
-[node name="TextEdit" type="TextEdit" parent="." groups=["player"]]
-offset_left = -162.0
-offset_right = 209.0
-offset_bottom = 171.0
-text = "Le but est de trouver le bon tp sur la map, revenez ici lorsque vous avez trouvé le chapeau magique, sans mourir évidemment :p"
-indent_wrapped_lines = true
+[node name="Label" type="Label" parent="."]
+offset_left = -119.0
+offset_top = 216.0
+offset_right = 170.0
+offset_bottom = 317.0
+text = "Le but est de trouver le bon tp sur la map, revenez ici lorsque vous avez trouvé le chapeau magique, sans mourir évidemment :p
+
+SI ça marche pas ce sera juste un hub tant pis"
+label_settings = SubResource("LabelSettings_p3ohp")
+horizontal_alignment = 1
+vertical_alignment = 3
+autowrap_mode = 2
